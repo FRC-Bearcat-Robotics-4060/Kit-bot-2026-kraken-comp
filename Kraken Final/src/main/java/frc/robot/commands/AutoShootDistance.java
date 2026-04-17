@@ -12,7 +12,7 @@ public class AutoShootDistance extends Command {
     private final IntakeSubsystem intake;
     private final double distance;
 
-    private double speed;
+    private double percent;
 
     public AutoShootDistance(ShooterSubsystem shooter, IntakeSubsystem intake, double distance) {
         this.shooter = shooter;
@@ -24,13 +24,13 @@ public class AutoShootDistance extends Command {
 
     @Override
     public void initialize() {
-        speed = ShooterMap.getSpeedFromDistance(distance);
+        percent = ShooterMap.getPercentFromDistance(distance);
     }
 
     @Override
     public void execute() {
 
-        shooter.setSpeed(speed);
+        shooter.setPercent(percent);
 
         if (shooter.atSpeed()) {
             intake.run();

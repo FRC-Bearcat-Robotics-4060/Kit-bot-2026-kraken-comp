@@ -7,6 +7,7 @@ import com.ctre.phoenix6.signals.InvertedValue;
 
 import frc.robot.Constants;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ShooterSubsystem extends SubsystemBase {
@@ -61,11 +62,13 @@ public class ShooterSubsystem extends SubsystemBase {
         right.getConfigurator().apply(config);
     }
 
-    public void setSpeed(double rps) {
-        target = rps;
+    public void setPercent(double percent) {
+        double clampedPercent = MathUtil.clamp(percent, 0.0, 100.0);
+        double targetRps = clampedPercent / 100.0 * Constants.Shooter.MAX_TARGET_RPS;
+        target = targetRps;
 
-        left.setControl(request.withVelocity(rps));
-        right.setControl(request.withVelocity(rps));
+        left.setControl(request.withVelocity(targetRps));
+        right.setControl(request.withVelocity(targetRps));
     }
 
     public boolean atSpeed() {

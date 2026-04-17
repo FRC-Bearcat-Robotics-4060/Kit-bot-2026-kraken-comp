@@ -9,12 +9,12 @@ public class ShootWhenReady extends Command {
 
     private final ShooterSubsystem shooter;
     private final IntakeSubsystem intake;
-    private final double speed;
+    private final double percent;
 
-    public ShootWhenReady(ShooterSubsystem shooter, IntakeSubsystem intake, double speed) {
+    public ShootWhenReady(ShooterSubsystem shooter, IntakeSubsystem intake, double percent) {
         this.shooter = shooter;
         this.intake = intake;
-        this.speed = speed;
+        this.percent = percent;
 
         addRequirements(shooter, intake);
     }
@@ -22,7 +22,7 @@ public class ShootWhenReady extends Command {
     @Override
     public void execute() {
 
-        shooter.setSpeed(speed);
+        shooter.setPercent(percent);
 
         if (shooter.atSpeed()) {
             intake.run();

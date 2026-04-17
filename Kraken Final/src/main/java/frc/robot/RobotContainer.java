@@ -41,7 +41,7 @@ public class RobotContainer {
     private void configureBindings() {
 
         new JoystickButton(controller, XboxController.Button.kA.value)
-            .whileTrue(new ShootWhenReady(shooter, intake, 50));
+            .whileTrue(new ShootWhenReady(shooter, intake, 75));
 
         new JoystickButton(controller, XboxController.Button.kB.value)
             .whileTrue(new AutoShootDistance(shooter, intake, 3.0));

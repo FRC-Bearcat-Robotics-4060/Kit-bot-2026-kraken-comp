@@ -8,6 +8,9 @@ public class Constants {
         public static final int LEFT_ID = 14;
         public static final int RIGHT_ID = 15;
 
+        // 100% shooter command maps to this velocity target.
+        public static final double MAX_TARGET_RPS = 100.0;
+
         public static final double kP = 0.12;
         public static final double kI = 0.0;
         public static final double kD = 0.0;
