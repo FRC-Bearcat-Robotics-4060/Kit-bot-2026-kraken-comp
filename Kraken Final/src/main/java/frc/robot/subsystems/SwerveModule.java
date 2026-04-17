@@ -25,6 +25,9 @@ public class SwerveModule {
     private final PIDController turnController =
         new PIDController(Constants.Drive.TURN_kP, Constants.Drive.TURN_kI, Constants.Drive.TURN_kD);
     private final Constants.Drive.ModuleConfig moduleConfig;
+    private SwerveModuleState lastDesiredState = new SwerveModuleState();
+    private double lastDriveOutput;
+    private double lastTurnOutput;
 
     public SwerveModule(Constants.Drive.ModuleConfig moduleConfig) {
         this.moduleConfig = moduleConfig;
@@ -49,14 +52,18 @@ public class SwerveModule {
         SwerveModuleState optimizedState =
             new SwerveModuleState(desiredState.speedMetersPerSecond, desiredState.angle);
         optimizedState.optimize(currentAngle);
+        lastDesiredState = optimizedState;
 
         double driveOutput =
             optimizedState.speedMetersPerSecond / Constants.Drive.MAX_SPEED_METERS_PER_SECOND;
         double turnOutput =
             turnController.calculate(currentAngle.getRadians(), optimizedState.angle.getRadians());
 
-        driveMotor.set(MathUtil.clamp(driveOutput, -1.0, 1.0));
-        turnMotor.set(MathUtil.clamp(turnOutput, -1.0, 1.0));
+        lastDriveOutput = MathUtil.clamp(driveOutput, -1.0, 1.0);
+        lastTurnOutput = MathUtil.clamp(turnOutput, -1.0, 1.0);
+
+        driveMotor.set(lastDriveOutput);
+        turnMotor.set(lastTurnOutput);
     }
 
     public SwerveModuleState getState() {
@@ -74,6 +81,47 @@ public class SwerveModule {
         return Math.toDegrees(MathUtil.angleModulus(moduleRotations * 2.0 * Math.PI));
     }
 
+    public double getTargetAngleDegrees() {
+        return lastDesiredState.angle.getDegrees();
+    }
+
+    public double getTargetSpeedMetersPerSecond() {
+        return lastDesiredState.speedMetersPerSecond;
+    }
+
+    public double getAngleErrorDegrees() {
+        return Math.toDegrees(
+            MathUtil.angleModulus(lastDesiredState.angle.getRadians() - getAbsoluteAngleRadians()));
+    }
+
+    public double getLastDriveOutput() {
+        return lastDriveOutput;
+    }
+
+    public double getLastTurnOutput() {
+        return lastTurnOutput;
+    }
+
+    public int getDriveMotorId() {
+        return moduleConfig.driveMotorId;
+    }
+
+    public int getTurnMotorId() {
+        return moduleConfig.turnMotorId;
+    }
+
+    public int getAbsoluteEncoderId() {
+        return moduleConfig.absoluteEncoderId;
+    }
+
+    public boolean isDriveInverted() {
+        return moduleConfig.driveInverted;
+    }
+
+    public boolean isTurnInverted() {
+        return moduleConfig.turnInverted;
+    }
+
     public void zeroTurningEncoder() {
         double moduleRotations = getAbsoluteAngleRadians() / (2.0 * Math.PI);
         turnEncoder.setPosition(moduleRotations * Constants.Drive.TURN_GEAR_RATIO);
@@ -82,6 +130,8 @@ public class SwerveModule {
     public void stop() {
         driveMotor.stopMotor();
         turnMotor.stopMotor();
+        lastDriveOutput = 0;
+        lastTurnOutput = 0;
     }
 
     private SparkMax createMotor(int motorId, boolean inverted, int currentLimit) {

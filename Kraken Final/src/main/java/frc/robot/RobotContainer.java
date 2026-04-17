@@ -8,6 +8,7 @@ import frc.robot.commands.ShootWhenReady;
 import frc.robot.commands.AutoShootDistance;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
@@ -20,6 +21,9 @@ public class RobotContainer {
     private final IntakeSubsystem intake = new IntakeSubsystem();
 
     private final XboxController controller = new XboxController(0);
+    private final SlewRateLimiter xLimiter = new SlewRateLimiter(Constants.Drive.TRANSLATION_SLEW_RATE);
+    private final SlewRateLimiter yLimiter = new SlewRateLimiter(Constants.Drive.TRANSLATION_SLEW_RATE);
+    private final SlewRateLimiter omegaLimiter = new SlewRateLimiter(Constants.Drive.ROTATION_SLEW_RATE);
 
     public RobotContainer() {
         configureDefaultCommands();
@@ -28,13 +32,22 @@ public class RobotContainer {
 
     private void configureDefaultCommands() {
         drive.setDefaultCommand(new RunCommand(
-            () -> drive.drive(
-                -MathUtil.applyDeadband(controller.getLeftY(), Constants.OI.DEADBAND)
-                    * Constants.Drive.MAX_SPEED_METERS_PER_SECOND,
-                -MathUtil.applyDeadband(controller.getLeftX(), Constants.OI.DEADBAND)
-                    * Constants.Drive.MAX_SPEED_METERS_PER_SECOND,
-                -MathUtil.applyDeadband(controller.getRightX(), Constants.OI.DEADBAND)
-                    * Constants.Drive.MAX_ANGULAR_SPEED_RADIANS_PER_SECOND),
+            () -> {
+                double xCommand =
+                    -MathUtil.applyDeadband(controller.getLeftY(), Constants.OI.DEADBAND)
+                        * Constants.Drive.MAX_SPEED_METERS_PER_SECOND;
+                double yCommand =
+                    -MathUtil.applyDeadband(controller.getLeftX(), Constants.OI.DEADBAND)
+                        * Constants.Drive.MAX_SPEED_METERS_PER_SECOND;
+                double omegaCommand =
+                    -MathUtil.applyDeadband(controller.getRightX(), Constants.OI.DEADBAND)
+                        * Constants.Drive.MAX_ANGULAR_SPEED_RADIANS_PER_SECOND;
+
+                drive.drive(
+                    xLimiter.calculate(xCommand),
+                    yLimiter.calculate(yCommand),
+                    omegaLimiter.calculate(omegaCommand));
+            },
             drive));
     }
 

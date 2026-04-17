@@ -30,7 +30,8 @@ public class Constants {
     }
 
     public static class Drive {
-        // Update these placeholder values to match your frame, module ratios, and angle offsets.
+        // These ratio values are common starter assumptions, not proven for your hardware.
+        // Verify them against your exact module before final tuning.
         public static final double TRACK_WIDTH_METERS = Units.inchesToMeters(22.5);
         public static final double WHEEL_BASE_METERS = Units.inchesToMeters(22.5);
         public static final double WHEEL_DIAMETER_METERS = Units.inchesToMeters(4.0);
@@ -42,6 +43,8 @@ public class Constants {
 
         public static final double MAX_SPEED_METERS_PER_SECOND = 4.0;
         public static final double MAX_ANGULAR_SPEED_RADIANS_PER_SECOND = Math.PI * 2.0;
+        public static final double TRANSLATION_SLEW_RATE = 6.0;
+        public static final double ROTATION_SLEW_RATE = 8.0;
 
         public static final double TURN_kP = 0.7;
         public static final double TURN_kI = 0.0;
