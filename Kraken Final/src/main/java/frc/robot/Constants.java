@@ -1,5 +1,7 @@
 package frc.robot;
 
+import edu.wpi.first.math.util.Units;
+
 public class Constants {
 
     public static class Shooter {
@@ -22,5 +24,57 @@ public class Constants {
     public static class Intake {
         public static final int MOTOR_ID = 18;
         public static final double SPEED = 1.0;
+    }
+
+    public static class Drive {
+        // Update these placeholder values to match your frame, module ratios, and angle offsets.
+        public static final double TRACK_WIDTH_METERS = Units.inchesToMeters(22.5);
+        public static final double WHEEL_BASE_METERS = Units.inchesToMeters(22.5);
+        public static final double WHEEL_DIAMETER_METERS = Units.inchesToMeters(4.0);
+        public static final double DRIVE_GEAR_RATIO = 6.75;
+        public static final double TURN_GEAR_RATIO = 12.8;
+
+        public static final int DRIVE_CURRENT_LIMIT = 40;
+        public static final int TURN_CURRENT_LIMIT = 20;
+
+        public static final double MAX_SPEED_METERS_PER_SECOND = 4.0;
+        public static final double MAX_ANGULAR_SPEED_RADIANS_PER_SECOND = Math.PI * 2.0;
+
+        public static final double TURN_kP = 0.7;
+        public static final double TURN_kI = 0.0;
+        public static final double TURN_kD = 0.0;
+
+        public static final ModuleConfig FRONT_LEFT = new ModuleConfig(1, 2, 11, false, false, 0.0);
+        public static final ModuleConfig FRONT_RIGHT = new ModuleConfig(5, 6, 13, false, false, 0.0);
+        public static final ModuleConfig BACK_LEFT = new ModuleConfig(3, 4, 12, false, false, 0.0);
+        public static final ModuleConfig BACK_RIGHT = new ModuleConfig(7, 8, 14, false, false, 0.0);
+
+        public static class ModuleConfig {
+            public final int driveMotorId;
+            public final int turnMotorId;
+            public final int absoluteEncoderId;
+            public final boolean driveInverted;
+            public final boolean turnInverted;
+            public final double absoluteEncoderOffsetRadians;
+
+            public ModuleConfig(
+                int driveMotorId,
+                int turnMotorId,
+                int absoluteEncoderId,
+                boolean driveInverted,
+                boolean turnInverted,
+                double absoluteEncoderOffsetRadians) {
+                this.driveMotorId = driveMotorId;
+                this.turnMotorId = turnMotorId;
+                this.absoluteEncoderId = absoluteEncoderId;
+                this.driveInverted = driveInverted;
+                this.turnInverted = turnInverted;
+                this.absoluteEncoderOffsetRadians = absoluteEncoderOffsetRadians;
+            }
+        }
+    }
+
+    public static class OI {
+        public static final double DEADBAND = 0.08;
     }
 }
