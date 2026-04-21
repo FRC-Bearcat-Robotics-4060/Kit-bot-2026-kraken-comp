@@ -48,6 +48,15 @@ public class SwerveModule {
     }
 
     public void setDesiredState(SwerveModuleState desiredState) {
+        if (Math.abs(desiredState.speedMetersPerSecond) < Constants.Drive.MIN_MODULE_SPEED_METERS_PER_SECOND) {
+            lastDesiredState = new SwerveModuleState(0.0, Rotation2d.fromRadians(getAbsoluteAngleRadians()));
+            lastDriveOutput = 0.0;
+            lastTurnOutput = 0.0;
+            driveMotor.set(0.0);
+            turnMotor.set(0.0);
+            return;
+        }
+
         Rotation2d currentAngle = Rotation2d.fromRadians(getAbsoluteAngleRadians());
         SwerveModuleState optimizedState =
             new SwerveModuleState(desiredState.speedMetersPerSecond, desiredState.angle);
