@@ -45,15 +45,18 @@ public class Constants {
         public static final double MAX_ANGULAR_SPEED_RADIANS_PER_SECOND = Math.PI * 2.0;
         public static final double TRANSLATION_SLEW_RATE = 6.0;
         public static final double ROTATION_SLEW_RATE = 8.0;
+        public static final double MIN_COMMAND_SPEED_METERS_PER_SECOND = 0.05;
+        public static final double MIN_COMMAND_OMEGA_RADIANS_PER_SECOND = 0.05;
+        public static final double MIN_MODULE_SPEED_METERS_PER_SECOND = 0.02;
 
         public static final double TURN_kP = 0.7;
         public static final double TURN_kI = 0.0;
         public static final double TURN_kD = 0.0;
 
-        public static final ModuleConfig FRONT_LEFT = new ModuleConfig(1, 2, 11, false, false, 0.0);
-        public static final ModuleConfig FRONT_RIGHT = new ModuleConfig(5, 6, 13, false, false, 0.0);
-        public static final ModuleConfig BACK_LEFT = new ModuleConfig(3, 4, 12, false, false, 0.0);
-        public static final ModuleConfig BACK_RIGHT = new ModuleConfig(7, 8, 14, false, false, 0.0);
+        public static final ModuleConfig FRONT_LEFT = new ModuleConfig(1, 2, 10, false, false, 3.40237);
+        public static final ModuleConfig FRONT_RIGHT = new ModuleConfig(5, 6, 11, false, false, 1.899068);
+        public static final ModuleConfig BACK_LEFT = new ModuleConfig(3, 4, 9, false, false, 0.0);
+        public static final ModuleConfig BACK_RIGHT = new ModuleConfig(7, 8, 12, false, false, 0.501612);
 
         public static class ModuleConfig {
             public final int driveMotorId;
@@ -82,5 +85,6 @@ public class Constants {
 
     public static class OI {
         public static final double DEADBAND = 0.08;
+        public static final double IDLE_DEADBAND = 0.12;
     }
 }
