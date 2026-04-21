@@ -43,10 +43,30 @@ public class RobotContainer {
                     -MathUtil.applyDeadband(controller.getRightX(), Constants.OI.DEADBAND)
                         * Constants.Drive.MAX_ANGULAR_SPEED_RADIANS_PER_SECOND;
 
+                boolean translationIdle =
+                    Math.abs(controller.getLeftY()) < Constants.OI.IDLE_DEADBAND
+                        && Math.abs(controller.getLeftX()) < Constants.OI.IDLE_DEADBAND;
+                boolean rotationIdle = Math.abs(controller.getRightX()) < Constants.OI.IDLE_DEADBAND;
+                boolean commandIsIdle = translationIdle && rotationIdle;
+
+                if (commandIsIdle) {
+                    xLimiter.reset(0.0);
+                    yLimiter.reset(0.0);
+                    omegaLimiter.reset(0.0);
+                    drive.stop();
+                    return;
+                }
+
                 drive.drive(
-                    xLimiter.calculate(xCommand),
-                    yLimiter.calculate(yCommand),
-                    omegaLimiter.calculate(omegaCommand));
+                    Math.abs(xCommand) < Constants.Drive.MIN_COMMAND_SPEED_METERS_PER_SECOND
+                        ? 0.0
+                        : xLimiter.calculate(xCommand),
+                    Math.abs(yCommand) < Constants.Drive.MIN_COMMAND_SPEED_METERS_PER_SECOND
+                        ? 0.0
+                        : yLimiter.calculate(yCommand),
+                    Math.abs(omegaCommand) < Constants.Drive.MIN_COMMAND_OMEGA_RADIANS_PER_SECOND
+                        ? 0.0
+                        : omegaLimiter.calculate(omegaCommand));
             },
             drive));
     }
